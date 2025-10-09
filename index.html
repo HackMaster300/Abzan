@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABZAN Multiservices - Energia, Automação, Segurança e Tecnologia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-orange: #E27A26;
+            --dark-bg: #0F0F0F;
+            --secondary-dark: #222222;
+            --white: #FFFFFF;
+            --light-gray: #F5F5F5;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--dark-bg);
+            color: var(--white);
+            overflow-x: hidden;
+            transition: var(--transition);
+        }
+
+        body.light-mode {
+            background: var(--light-gray);
+            color: var(--dark-bg);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 15, 15, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            box-shadow: 0 2px 20px rgba(226, 122, 38, 0.1);
+        }
+
+        body.light-mode header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-orange);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        body.light-mode .nav-links a {
+            color: var(--dark-bg);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-orange);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 2px solid var(--primary-orange);
+            color: var(--primary-orange);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .theme-toggle:hover {
+            background: var(--primary-orange);
+            color: var(--white);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        body.light-mode .menu-toggle {
+            color: var(--dark-bg);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--secondary-dark) 50%, rgba(226, 122, 38, 0.2) 100%);
+            padding: 2rem;
+            margin-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(226, 122, 38, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 1;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--white) 0%, var(--primary-orange) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .btn-primary {
+            background: var(--primary-orange);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px rgba(226, 122, 38, 0.3);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(226, 122, 38, 0.5);
+        }
+
+        /* Why Choose Section */
+        .why-choose {
+            padding: 6rem 5%;
+            background: var(--secondary-dark);
+        }
+
+        body.light-mode .why-choose {
+            background: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary-orange);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--dark-bg);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        body.light-mode .feature-card {
+            background: var(--light-gray);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-orange);
+            box-shadow: 0 15px 40px rgba(226, 122, 38, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-orange);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 6rem 5%;
+            background: var(--dark-bg);
+        }
+
+        body.light-mode .services {
+            background: var(--light-gray);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--secondary-dark);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        body.light-mode .service-card {
+            background: var(--white);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-orange);
+        }
+
+        .service-header {
+            background: linear-gradient(135deg, var(--primary-orange) 0%, #d66a1a 100%);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .service-header i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-header h3 {
+            font-size: 1.8rem;
+        }
+
+        .service-body {
+            padding: 2rem;
+        }
+
+        .service-body ul {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-body li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .service-body li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-orange);
+            font-weight: bold;
+        }
+
+        .btn-service {
+            width: 100%;
+            background: var(--primary-orange);
+            color: var(--white);
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-service:hover {
+            background: #d66a1a;
+            transform: scale(1.05);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--secondary-dark);
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 500px;
+            position: relative;
+            animation: slideDown 0.4s ease;
+        }
+
+        body.light-mode .modal-content {
+            background: var(--white);
+            color: var(--dark-bg);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close {
+            position: absolute;
+            right: 1.5rem;
+            top: 1rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--primary-orange);
+        }
+
+        .modal-content h2 {
+            color: var(--primary-orange);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--secondary-dark);
+            border-radius: 10px;
+            background: var(--dark-bg);
+            color: var(--white);
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+        }
+
+        body.light-mode .form-group input,
+        body.light-mode .form-group textarea {
+            background: var(--light-gray);
+            color: var(--dark-bg);
+            border-color: #ddd;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-orange);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* About Section */
+        .about {
+            padding: 6rem 5%;
+            background: var(--secondary-dark);
+        }
+
+        body.light-mode .about {
+            background: var(--white);
+        }
+
+        .about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+        }
+
+        .about-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .about-image-box {
+            background: var(--dark-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            transition: var(--transition);
+        }
+
+        body.light-mode .about-image-box {
+            background: var(--light-gray);
+        }
+
+        .about-image-box:hover {
+            transform: scale(1.05);
+        }
+
+        .about-image-box i {
+            font-size: 4rem;
+            color: var(--primary-orange);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 5%;
+            background: var(--dark-bg);
+        }
+
+        body.light-mode .contact {
+            background: var(--light-gray);
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            background: var(--secondary-dark);
+            padding: 2rem;
+            border-radius: 20px;
+        }
+
+        body.light-mode .contact-info {
+            background: var(--white);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item i {
+            font-size: 2rem;
+            color: var(--primary-orange);
+        }
+
+        .qr-code {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .qr-code img {
+            max-width: 200px;
+            border-radius: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary-dark);
+            padding: 2rem 5%;
+            text-align: center;
+        }
+
+        body.light-mode footer {
+            background: #ddd;
+            color: var(--dark-bg);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                left: -100%;
+                top: 80px;
+                flex-direction: column;
+                background: var(--secondary-dark);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 2rem 0;
+                gap: 1rem;
+            }
+
+            body.light-mode .nav-links {
+                background: var(--white);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-bolt"></i>
+                ABZAN Multiservices
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Serviços</a></li>
+                <li><a href="#about">Sobre</a></li>
+                <li><a href="#contact">Contacto</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>ABZAN Multiservices</h1>
+            <p>Energia, Automação, Segurança e Tecnologia ao seu alcance</p>
+            <a href="#contact" class="btn-primary">Pedir Orçamento</a>
+        </div>
+    </section>
+
+    <!-- Why Choose Section -->
+    <section class="why-choose">
+        <h2 class="section-title">Por que escolher a ABZAN?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-medal feature-icon"></i>
+                <h3>Profissionalismo</h3>
+                <p>Equipe qualificada e certificada</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-lightbulb feature-icon"></i>
+                <h3>Inovação</h3>
+                <p>Tecnologia de ponta e soluções modernas</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-chart-line feature-icon"></i>
+                <h3>Experiência</h3>
+                <p>Anos de atuação no mercado moçambicano</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-handshake feature-icon"></i>
+                <h3>Confiança</h3>
+                <p>Compromisso com qualidade e satisfação</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2 class="section-title">Nossos Serviços</h2>
+        <div class="services-grid">
+            <!-- Energia & Eletricidade -->
+            <div class="service-card">
+                <div class="service-header">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Energia & Eletricidade</h3>
+                </div>
+                <div class="service-body">
+                    <ul>
+                        <li>Instalações elétricas residenciais, comerciais e industriais</li>
+                        <li>Reparação e manutenção de equipamentos elétricos</li>
+                        <li>Sistemas de energia de backup (geradores, UPS, painéis solares)</li>
+                    </ul>
+                    <button class="btn-service" onclick="openModal('Energia & Eletricidade')">Solicitar Serviço</button>
+                </div>
+            </div>
+
+            <!-- Automação & Segurança -->
+            <div class="service-card">
+                <div class="service-header">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Automação & Segurança</h3>
+                </div>
+                <div class="service-body">
+                    <ul>
+                        <li>Instalação de câmeras de segurança (CCTV)</li>
+                        <li>Sistemas de alarmes e sensores</li>
+                        <li>Controle de acesso e cercas elétricas</li>
+                    </ul>
+                    <button class="btn-service" onclick="openModal('Automação & Segurança')">Solicitar Serviço</button>
+                </div>
+            </div>
+
+            <!-- Tecnologia & Informática -->
+            <div class="service-card">
+                <div class="service-header">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Tecnologia & Informática</h3>
+                </div>
+                <div class="service-body">
+                    <ul>
+                        <li>Montagem de infraestrutura de redes e servidores</li>
+                        <li>Desenvolvimento de sites e software personalizado</li>
+                        <li>Suporte técnico e consultoria em TI</li>
+                    </ul>
+                    <button class="btn-service" onclick="openModal('Tecnologia & Informática')">Solicitar Serviço</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <h2 class="section-title">Sobre Nós</h2>
+            <p>A ABZAN Multiservices é uma empresa moçambicana especializada em Energia, Automação, Segurança e Tecnologia. Oferecemos soluções integradas para residências, empresas e indústrias, garantindo qualidade, segurança e inovação em cada projeto.</p>
+            
+            <div class="about-images">
+                <div class="about-image-box">
+                    <i class="fas fa-plug"></i>
+                    <h4>Energia</h4>
+                </div>
+                <div class="about-image-box">
+                    <i class="fas fa-cog"></i>
+                    <h4>Automação</h4>
+                </div>
+                <div class="about-image-box">
+                    <i class="fas fa-lock"></i>
+                    <h4>Segurança</h4>
+                </div>
+                <div class="about-image-box">
+                    <i class="fas fa-microchip"></i>
+                    <h4>Tecnologia</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Entre em Contacto</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3 style="color: var(--primary-orange); margin-bottom: 2rem;">Informações de Contacto</h3>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h4>Telefone</h4>
+                        <p>86 708 8871</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h4>Email</h4>
+                        <p>abzanmultiservicos@gmail.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>Localização</h4>
+                        <p>Cidade de Nampula, Moçambique</p>
+                    </div>
+                </div>
+                <div class="qr-code">
+                    <h4>WhatsApp QR Code</h4>
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://wa.me/258867088871" alt="QR Code WhatsApp">
+                </div>
+            </div>
+
+            <div>
+                <form id="contactForm" style="background: var(--secondary-dark); padding: 2rem; border-radius: 20px;">
+                    <div class="form-group">
+                        <label>Nome</label>
+                        <input type="text" id="contactName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="contactEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Telefone (opcional)</label>
+                        <input type="tel" id="contactPhone">
+                    </div>
+                    <div class="form-group">
+                        <label>Mensagem / Descrição do Pedido</label>
+                        <textarea id="contactMessage" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">
+                        <i class="fab fa-whatsapp"></i> Enviar pelo WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 ABZAN Multiservices — Todos os direitos reservados.</p>
+        <p>Desenvolvido com <i class="fas fa-heart" style="color: var(--primary-orange);"></i> para servir Moçambique</p>
+    </footer>
+
+    <!-- Modal -->
+    <div id="serviceModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Solicitar Serviço</h2>
+            <form id="serviceForm">
+                <div class="form-group">
+                    <label>Nome</label>
+                    <input type="text" id="modalName" required>
+                </div>
+                <div class="form-group">
+                    <label>Serviço Desejado</label>
+                    <input type="text" id="modalService" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Descrição / Requisitos do Serviço</label>
+                    <textarea id="modalDescription" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">
+                    <i class="fab fa-whatsapp"></i> Enviar pelo WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const themeIcon = themeToggle.querySelector('i');
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            body.classList.add('light-mode');
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            
+            if (body.classList.contains('light-mode')) {
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+                localStorage.setItem('theme', 'light');
+            } else {
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // Mobile Menu
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Modal Functions
+        const modal = document.getElementById('serviceModal');
+        const modalService = document.getElementById('modalService');
+
+        function openModal(serviceName) {
+            modalService.value = serviceName;
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // Service Form Submit
+        document.getElementById('serviceForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('modalName').value;
+            const service = document.getElementById('modalService').value;
+            const description = document.getElementById('modalDescription').value;
+            
+            const message = `Olá ABZAN! Sou ${name} e gostaria de solicitar um serviço de *${service}* com as seguintes especificações: ${description}`;
+            
+            const whatsappURL = `https://wa.me/258867088871?text=${encodeURIComponent(message)}`;
+            
+            // Save to localStorage
+            saveRequest(name, service, description);
+            
+            window.open(whatsappURL, '_blank');
+            closeModal();
+            
+            // Reset form
+            document.getElementById('serviceForm').reset();
+        });
+
+        // Contact Form Submit
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const phone = document.getElementById('contactPhone').value;
+            const messageText = document.getElementById('contactMessage').value;
+            
+            let message = `Olá ABZAN! Sou ${name}.\n`;
+            message += `Email: ${email}\n`;
+            if (phone) message += `Telefone: ${phone}\n`;
+            message += `Mensagem: ${messageText}`;
+            
+            const whatsappURL = `https://wa.me/258867088871?text=${encodeURIComponent(message)}`;
+            
+            window.open(whatsappURL, '_blank');
+            
+            // Reset form
+            document.getElementById('contactForm').reset();
+        });
+
+        // LocalStorage Functions
+        function saveRequest(name, service, description) {
+            const requests = JSON.parse(localStorage.getItem('abzan_requests') || '[]');
+            requests.push({
+                id: Date.now(),
+                name,
+                service,
+                description,
+                date: new Date().toLocaleString('pt-MZ'),
+                status: 'Enviado'
+            });
+            localStorage.setItem('abzan_requests', JSON.stringify(requests));
+        }
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Animate sections on scroll
+        document.querySelectorAll('.feature-card, .service-card, .about-image-box').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Add scroll effect to header
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll > 100) {
+                header.style.padding = '0.5rem 5%';
+                header.style.boxShadow = '0 2px 30px rgba(226, 122, 38, 0.2)';
+            } else {
+                header.style.padding = '1rem 5%';
+            }
+
+            lastScroll = currentScroll;
+        });
+
+        // Show requests panel (optional feature)
+        function showRequestsPanel() {
+            const requests = JSON.parse(localStorage.getItem('abzan_requests') || '[]');
+            
+            if (requests.length === 0) {
+                alert('Nenhum pedido registado ainda.');
+                return;
+            }
+
+            let panelHTML = '<div style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--secondary-dark); padding: 2rem; border-radius: 20px; max-width: 600px; max-height: 80vh; overflow-y: auto; z-index: 3000; box-shadow: 0 20px 60px rgba(0,0,0,0.5);">';
+            panelHTML += '<h2 style="color: var(--primary-orange); margin-bottom: 1rem;">Pedidos Registados</h2>';
+            panelHTML += '<div style="margin-bottom: 1rem;">';
+            
+            requests.reverse().forEach(req => {
+                panelHTML += `
+                    <div style="background: var(--dark-bg); padding: 1rem; border-radius: 10px; margin-bottom: 1rem; border-left: 4px solid var(--primary-orange);">
+                        <p><strong>Nome:</strong> ${req.name}</p>
+                        <p><strong>Serviço:</strong> ${req.service}</p>
+                        <p><strong>Descrição:</strong> ${req.description}</p>
+                        <p><strong>Data:</strong> ${req.date}</p>
+                        <p><strong>Status:</strong> <span style="color: var(--primary-orange);">${req.status}</span></p>
+                    </div>
+                `;
+            });
+            
+            panelHTML += '</div>';
+            panelHTML += '<button onclick="closeRequestsPanel()" class="btn-primary" style="width: 100%; margin-bottom: 0.5rem;">Fechar</button>';
+            panelHTML += '<button onclick="clearRequests()" class="btn-service" style="background: #dc3545;">Limpar Dados</button>';
+            panelHTML += '</div>';
+            
+            const overlay = document.createElement('div');
+            overlay.id = 'requestsOverlay';
+            overlay.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2999; backdrop-filter: blur(5px);';
+            overlay.innerHTML = panelHTML;
+            document.body.appendChild(overlay);
+        }
+
+        function closeRequestsPanel() {
+            const overlay = document.getElementById('requestsOverlay');
+            if (overlay) overlay.remove();
+        }
+
+        function clearRequests() {
+            if (confirm('Tem certeza que deseja limpar todos os pedidos registados?')) {
+                localStorage.removeItem('abzan_requests');
+                closeRequestsPanel();
+                alert('Dados limpos com sucesso!');
+            }
+        }
+
+        // Add keyboard shortcut to view requests (Ctrl + Shift + R)
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && e.key === 'R') {
+                e.preventDefault();
+                showRequestsPanel();
+            }
+        });
+
+        // Console welcome message
+        console.log('%c🔧 ABZAN Multiservices', 'color: #E27A26; font-size: 24px; font-weight: bold;');
+        console.log('%cEnergia, Automação, Segurança e Tecnologia', 'color: #fff; font-size: 14px;');
+        console.log('%cPressione Ctrl+Shift+R para ver pedidos registados', 'color: #888; font-size: 12px;');
+    </script>
+</body>
+</html>
